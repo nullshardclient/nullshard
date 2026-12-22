@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nullshard Client</title>
+<meta name="claude:search" content="A dark landing page for a made-up Minecraft cheat client called Nullshard. It has an interactive module menu preview, sample pricing plans and an FAQ. Also a hacked client or ghost client website template.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--bg:#0b0a12;--card:#14121f;--line:#2a2640;--text:#eceaf6;--dim:#9b96b4;--a:#9d6bff;--b:#3ee6c4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.15;margin:0 0 12px}
+a{color:inherit;text-decoration:none}.wrap{max-width:1040px;margin:auto;padding:0 20px}section{padding:64px 0}h2{font-size:30px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--text);font:600 15px Inter,sans-serif;cursor:pointer}
+.btn.p{background:var(--a);border-color:var(--a);color:#0b0a12}.dim{color:var(--dim)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px;gap:12px;flex-wrap:wrap}.logo{font-size:22px;margin:0}.logo b{color:var(--a)}nav div:last-child{display:flex;gap:20px;color:var(--dim)}
+.hero{text-align:center;padding:80px 0 48px;background:radial-gradient(ellipse at top,#2b1b55 0,transparent 65%)}
+.hero h1{font-size:clamp(38px,7vw,68px)}.hero h1 span{color:var(--b)}.hero p{max-width:540px;margin:0 auto 28px}.hero .btn{margin:4px}
+</style>
+<nav class="wrap"><div class="logo"><b>◆</b> Nullshard</div><div><a href="#modules">Modules</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div></nav>
+<header class="hero"><div class="wrap">
+<h1>Play with an <span>unfair edge</span></h1>
+<p class="dim">A lightweight Minecraft client with a clean click menu, custom keybinds and saveable configs.</p>
+<a class="btn p" href="#pricing">Get Nullshard</a><a class="btn" href="#modules">Try the menu</a>
+</div></header>
+
+<style>
+.gui{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.col{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.col h3{font-size:15px;padding:12px 14px;margin:0;border-bottom:2px solid var(--a)}
+.mod{display:block;width:100%;text-align:left;padding:10px 14px;background:none;border:0;color:var(--dim);font:inherit;cursor:pointer}.mod:hover{background:#1d1a2d}
+.mod[aria-pressed=true]{color:var(--b);background:#152a2b}
+</style>
+<section id="modules" class="wrap"><h2>Modules</h2><p class="dim">Click to toggle. This is a visual preview only. <span id="count">0 enabled</span></p><div class="gui" id="gui"></div></section>
+
+<style>.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin:0 6px 6px 0;font-size:12px}</style>
+<section id="features" class="wrap"><h2>Combat features</h2><div class="grid"><div class="card"><small class="dim">Combat</small><h3>Trigger Bot</h3><p class="dim">Attacks as soon as your crosshair is on an opponent.</p><p><span class="chip">Speed</span><span class="chip">Reaction delay</span><span class="chip">Crit timing</span></p></div><div class="card"><small class="dim">Offense</small><h3>Auto Shield Breaker</h3><p class="dim">Answers a raised shield by breaking it, so you can keep up the pressure.</p><p><span class="chip">Chance</span><span class="chip">Delay</span><span class="chip">Silent Aim</span><span class="chip">Stun</span></p></div><div class="card"><small class="dim">Mobility</small><h3>W Tap</h3><p class="dim">Times your W taps during combos so you can focus on your aim.</p><p><span class="chip">Chance</span><span class="chip">Reaction delay</span><span class="chip">Hold length</span></p></div><div class="card"><small class="dim">Aim</small><h3>Silent Aim · Paid</h3><p class="dim">Connects hits on nearby targets without turning your camera.</p><p><span class="chip">FOV</span><span class="chip">Weapon only</span><span class="chip">Players only</span></p></div><div class="card"><small class="dim">Aim</small><h3>Aim Assist</h3><p class="dim">Gently guides your aim toward a moving target and helps you stay on it.</p><p><span class="chip">Speed</span><span class="chip">Randomness</span><span class="chip">FOV</span><span class="chip">Range</span><span class="chip">Predictions</span><span class="chip">Sticky</span></p></div></div></section>
+
+<section class="wrap" style="padding-top:0"><h2>More combat modules</h2><div class="grid"><div class="card"><h3>Auto Clicker</h3><p class="dim">Clicks for you within a speed range you set.</p></div><div class="card"><h3>Velocity</h3><p class="dim">Reduces the knockback you take when hit.</p></div><div class="card"><h3>Hitboxes</h3><p class="dim">Widens the area where your hits register.</p></div><div class="card"><h3>Auto Crystal</h3><p class="dim">Places and breaks end crystals in quick succession.</p></div><div class="card"><h3>Anchor Macro</h3><p class="dim">Places, charges and triggers a respawn anchor from one key.</p></div><div class="card"><h3>Auto Double Hand</h3><p class="dim">Moves a totem into your main hand when danger is close.</p></div><div class="card"><h3>Hover Totem</h3><p class="dim">Equips a totem as you hover over it in your inventory.</p></div><div class="card"><h3>Mace Swap</h3><p class="dim">Switches to your mace at the moment of a falling hit.</p></div><div class="card"><h3>Auto Weapon</h3><p class="dim">Picks your best weapon when you attack.</p></div><div class="card"><h3>Auto Pot</h3><p class="dim">Throws a healing potion when your health runs low.</p></div><div class="card"><h3>S Tap</h3><p class="dim">Taps back between hits to keep your spacing.</p></div><div class="card"><h3>Jump Reset</h3><p class="dim">Jumps as you are hit to cut down knockback.</p></div></div></section>
+
+<section class="wrap" style="padding-top:0"><h2>Movement</h2><div class="grid"><div class="card"><h3>Safe Walk</h3><p class="dim">Stops you walking off block edges.</p></div><div class="card"><h3>Step</h3><p class="dim">Walks up full blocks without jumping.</p></div><div class="card"><h3>Spider</h3><p class="dim">Climbs walls.</p></div><div class="card"><h3>Jesus</h3><p class="dim">Walks on water.</p></div><div class="card"><h3>Elytra Swap</h3><p class="dim">Swaps between elytra and chestplate with one key.</p></div><div class="card"><h3>Inventory Walk</h3><p class="dim">Lets you move while menus are open.</p></div></div></section>
+<section class="wrap" style="padding-top:0"><h2>Visuals</h2><div class="grid"><div class="card"><h3>Chams</h3><p class="dim">Shows players through walls in solid color.</p></div><div class="card"><h3>Storage ESP</h3><p class="dim">Highlights chests and other containers.</p></div><div class="card"><h3>Item ESP</h3><p class="dim">Highlights dropped items.</p></div><div class="card"><h3>Target HUD</h3><p class="dim">Shows your opponent's health and gear.</p></div><div class="card"><h3>Trajectories</h3><p class="dim">Previews where a projectile will land.</p></div><div class="card"><h3>No Hurt Cam</h3><p class="dim">Removes the screen shake when you take damage.</p></div><div class="card"><h3>Zoom</h3><p class="dim">Zooms your view with a key.</p></div></div></section>
+<section class="wrap" style="padding-top:0"><h2>Utility</h2><div class="grid"><div class="card"><h3>Auto Armor</h3><p class="dim">Equips your best armor.</p></div><div class="card"><h3>Auto Eat</h3><p class="dim">Eats when your hunger runs low.</p></div><div class="card"><h3>Auto Fish</h3><p class="dim">Recasts and reels in for you.</p></div><div class="card"><h3>Auto Mine</h3><p class="dim">Keeps mining while you are away from the keys.</p></div><div class="card"><h3>Scaffold</h3><p class="dim">Places blocks under you as you walk.</p></div><div class="card"><h3>Inventory Sorter</h3><p class="dim">Tidies your inventory into a set layout.</p></div><div class="card"><h3>Auto Reconnect</h3><p class="dim">Rejoins a server after a disconnect.</p></div></div></section>
+
+<section class="wrap"><div class="grid">
+<div class="card"><h3>Configs</h3><p class="dim">Save a setup for each game mode and switch in one click.</p></div>
+<div class="card"><h3>Keybinds</h3><p class="dim">Bind any module to any key, including a panic key that hides the menu.</p></div>
+<div class="card"><h3>Themes</h3><p class="dim">Change accent colors and layout to suit your screen.</p></div>
+</div></section>
+
+<style>.price{font:700 36px 'Space Grotesk',sans-serif;margin:8px 0}.card ul{padding-left:18px;color:var(--dim)}.featured{border-color:var(--a)}.card .btn{width:100%}</style>
+<section id="pricing" class="wrap"><h2>Pricing</h2><p class="dim">Choose the free download or join our Discord for paid access.</p><div class="grid">
+<div class="card"><h3>Free</h3><div class="price">$0</div><ul><li>All modules except Silent Aim and Auto Hit Web</li><li>Basic click menu</li></ul><a class="btn" id="free" href="nullshard-1.2.3.jar" download>Download free version</a></div>
+<div class="card"><h3>Monthly</h3><div class="price">$5</div><ul><li>All modules, including Silent Aim and Auto Hit Web</li><li>Updates included</li></ul><a class="btn" href="https://discord.gg/MydqRknuF" target="_blank" rel="noopener noreferrer">Get monthly access</a></div>
+<div class="card featured"><h3>Lifetime</h3><div class="price">$20</div><ul><li>All modules, including Silent Aim and Auto Hit Web</li><li>All future updates</li><li>Config sharing</li></ul><a class="btn p" href="https://discord.gg/MydqRknuF" target="_blank" rel="noopener noreferrer">Get lifetime access</a></div>
+</div><p id="msg" role="status"></p></section>
+
+<style>details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600}footer{border-top:1px solid var(--line);padding-top:28px;padding-bottom:40px;font-size:13px}</style>
+<section id="faq" class="wrap"><h2>FAQ</h2>
+<details><summary>Can I get banned?</summary><p class="dim">Yes. Cheats break the rules of most multiplayer servers, and your account can be banned. Only use them where they are allowed, such as your own server.</p></details>
+<details><summary>Which versions are supported?</summary><p class="dim">Add your supported Minecraft versions here.</p></details>
+<details><summary>How do I get support?</summary><p class="dim">Join our <a href="https://discord.gg/MydqRknuF" target="_blank" rel="noopener noreferrer" style="color:var(--b);text-decoration:underline">Discord server</a> for support and paid access.</p></details>
+</section>
+<footer class="wrap dim">Nullshard is a placeholder brand. Not affiliated with or endorsed by Mojang or Microsoft.</footer>
+
+<script>
+const data={Combat:["Aim Assist","Trigger Bot","Auto Totem","Reach","Auto Shield Breaker","Silent Aim","Auto Hit Web","Auto Clicker","Velocity","Hitboxes","Auto Crystal","Anchor Macro","Auto Double Hand","Hover Totem","Mace Swap","Auto Weapon","Auto Pot","S Tap","Jump Reset"],Movement:["W Tap","Sprint","Speed","Fly","No Fall","Safe Walk","Step","Spider","Jesus","Elytra Swap","Inventory Walk"],Visuals:["ESP","Fullbright","Tracers","Nametags","Chams","Storage ESP","Item ESP","Target HUD","Trajectories","No Hurt Cam","Zoom"],Utility:["Auto Tool","Fast Place","Chest Stealer","Freecam","Auto Armor","Auto Eat","Auto Fish","Auto Mine","Scaffold","Inventory Sorter","Auto Reconnect"]};
+const gui=document.getElementById('gui');
+for(const [cat,mods] of Object.entries(data)){const c=document.createElement('div');c.className='col';c.innerHTML='<h3>'+cat+'</h3>'+mods.map(m=>'<button class="mod" aria-pressed="false">'+m+(['Silent Aim','Auto Hit Web'].includes(m)?' <small>PAID</small>':'')+'</button>').join('');gui.append(c)}
+gui.addEventListener('click',e=>{const b=e.target.closest('.mod');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');document.getElementById('count').textContent=gui.querySelectorAll('[aria-pressed=true]').length+' enabled'});
+
+</script>
+</body>
+</html>
