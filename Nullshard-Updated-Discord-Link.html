@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nullshard Client</title>
+<meta name="claude:search" content="A dark landing page for a made-up Minecraft cheat client called Nullshard. It has an interactive module menu preview, sample pricing plans and an FAQ. Also a hacked client or ghost client website template.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--bg:#0b0a12;--card:#14121f;--line:#2a2640;--text:#eceaf6;--dim:#9b96b4;--a:#9d6bff;--b:#3ee6c4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.15;margin:0 0 12px}
+a{color:inherit;text-decoration:none}.wrap{max-width:1040px;margin:auto;padding:0 20px}section{padding:64px 0}h2{font-size:30px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--text);font:600 15px Inter,sans-serif;cursor:pointer}
+.btn.p{background:var(--a);border-color:var(--a);color:#0b0a12}.dim{color:var(--dim)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px;gap:12px;flex-wrap:wrap}.logo{font-size:22px;margin:0}.logo b{color:var(--a)}nav div:last-child{display:flex;gap:20px;color:var(--dim)}
+.hero{text-align:center;padding:80px 0 48px;background:radial-gradient(ellipse at top,#2b1b55 0,transparent 65%)}
+.hero h1{font-size:clamp(38px,7vw,68px)}.hero h1 span{color:var(--b)}.hero p{max-width:540px;margin:0 auto 28px}.hero .btn{margin:4px}
+</style>
+<nav class="wrap"><div class="logo"><b>◆</b> Nullshard</div><div><a href="#modules">Modules</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div></nav>
+<header class="hero"><div class="wrap">
+<h1>Play with an <span>unfair edge</span></h1>
+<p class="dim">A lightweight Minecraft client with a clean click menu, custom keybinds and saveable configs.</p>
+<a class="btn p" href="#pricing">Get Nullshard</a><a class="btn" href="#modules">Try the menu</a>
+</div></header>
+
+<style>
+.gui{display:grid;gap:14px;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start}
+.col{background:#202124;border:1px solid #ffffff16;border-radius:17px;overflow:hidden;box-shadow:0 8px 22px #0003}
+.col h3{font-size:16px;padding:12px 13px;margin:0;border-bottom:2px solid #ff7a18;color:#f2f2f2;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.col h3:after{content:'⌃';font-size:17px;color:#ddd}
+.col.collapsed h3:after{content:'⌄'}
+.col .module-list{padding:3px 0 7px}
+.mod{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:7px 11px;background:none;border:0;color:#bfc0c3;font:inherit;font-size:15px;cursor:pointer;min-height:34px}
+.mod:after{content:'⌄';color:#aaa;font-size:15px}
+.mod:hover{background:#ffffff0d;color:#fff}
+.mod[aria-pressed=true]{color:#fff;background:#ff7a18}
+.mod[aria-pressed=true]:after{content:'⌃';color:#fff}
+.gui .col .config-tools{display:flex;gap:6px;padding:8px}
+.config-tools input{min-width:0;width:100%;background:#171819;border:1px solid #444;color:#eee;border-radius:6px;padding:7px}
+.config-tools button{background:none;border:0;color:#ff9a4a;cursor:pointer}
+@media(max-width:1100px){.gui{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.gui{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mod{font-size:13px;padding:7px 9px}.col h3{font-size:14px}}
+@media(max-width:390px){.gui{grid-template-columns:1fr}}
+</style>
+<section id="modules" class="wrap"><h2>Modules</h2><p class="dim">Click to toggle. This is a visual preview only. <span id="count">0 enabled</span></p><div class="gui" id="gui"></div></section>
+
+<style>.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin:0 6px 6px 0;font-size:12px}</style>
+
+<style>
+.module-section{padding-top:0}
+.module-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
+.module-card{background:#202124;border:1px solid #ffffff16;border-radius:12px;border-bottom:2px solid #ff7a18;
+color:#c5c6c9;padding:13px 15px;box-shadow:0 6px 16px #0002;font:500 15px Inter,system-ui,sans-serif}
+.module-description{margin:7px 0 0;color:#9b9da3;font-size:12px;line-height:1.45;font-weight:400}.module-card strong{color:#f0f0f0;font-weight:600}.module-card:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff7a18;margin:0 9px 2px 0}
+</style>
+<section class="wrap module-section"><h2>Combat</h2><div class="module-cards"><div class="module-card"><strong>AntiBot</strong><p class="module-description">Attempts to identify fake player entities.</p></div><div class="module-card">StickyTarget</div><div class="module-card"><strong>AimBot</strong><p class="module-description">Assists with aiming toward a selected target.</p></div><div class="module-card"><strong>BowBot</strong><p class="module-description">Assists with aiming ranged bow shots.</p></div><div class="module-card"><strong>KillAura</strong><p class="module-description">Automatically attacks nearby valid targets.</p></div><div class="module-card"><strong>Backtrack</strong><p class="module-description">Uses delayed target-position information.</p></div><div class="module-card"><strong>FakeLag</strong><p class="module-description">Simulates a network delay effect.</p></div><div class="module-card">KBdelay</div><div class="module-card">SprintReset</div><div class="module-card"><strong>Criticals</strong><p class="module-description">Changes attack timing to trigger critical-hit mechanics.</p></div><div class="module-card"><strong>ShieldBreaker</strong><p class="module-description">Helps counter opponents using shields.</p></div><div class="module-card">SpearSwap</div><div class="module-card">AutoMace</div><div class="module-card">DiveMace</div><div class="module-card"><strong>Velocity</strong><p class="module-description">Adjusts how incoming knockback affects the player.</p></div><div class="module-card"><strong>AutoAnchor</strong><p class="module-description">Automates interactions with respawn anchors.</p></div><div class="module-card">AnchorAura</div><div class="module-card">SafeAnchor</div></div></section>
+<section class="wrap module-section"><h2>Player</h2><div class="module-cards"><div class="module-card">AutoDrain</div><div class="module-card"><strong>AutoWeb</strong><p class="module-description">Automates cobweb placement.</p></div><div class="module-card">SpinBot</div><div class="module-card">Friends</div><div class="module-card"><strong>AutoMLG</strong><p class="module-description">Assists with clutch-style landing actions.</p></div><div class="module-card"><strong>AutoExp</strong><p class="module-description">Automates experience-related actions.</p></div><div class="module-card"><strong>Clutch</strong><p class="module-description">Assists with emergency landing situations.</p></div><div class="module-card">KeyPearl</div><div class="module-card">KeyWind</div><div class="module-card"><strong>FastPlace</strong><p class="module-description">Reduces the delay between block placements.</p></div><div class="module-card">Optimizer</div><div class="module-card">MultiActions</div><div class="module-card"><strong>Timer</strong><p class="module-description">Changes the client's game-tick timing.</p></div></div></section>
+<section class="wrap module-section"><h2>Visuals</h2><div class="module-cards"><div class="module-card">Rotations</div><div class="module-card"><strong>ESP</strong><p class="module-description">Highlights nearby entities or displays extra information.</p></div><div class="module-card"><strong>HandShaders</strong><p class="module-description">Adds visual effects to held items.</p></div><div class="module-card">BlockHighlight</div><div class="module-card">Animations</div><div class="module-card">HandView</div><div class="module-card"><strong>Freelook</strong><p class="module-description">Looks around without changing the player's facing direction.</p></div><div class="module-card"><strong>Freecam</strong><p class="module-description">Moves the camera independently from the player.</p></div><div class="module-card">Smooth Camera</div><div class="module-card"><strong>Nametags</strong><p class="module-description">Customizes how player name tags appear.</p></div><div class="module-card"><strong>Radar</strong><p class="module-description">Displays nearby entities in a radar-style view.</p></div><div class="module-card">FakePlayer</div><div class="module-card">Aspect Ratio</div><div class="module-card">Fog</div><div class="module-card">Place</div><div class="module-card">Time</div><div class="module-card">Cape</div><div class="module-card"><strong>Trajectories</strong><p class="module-description">Shows predicted paths for projectiles.</p></div></div></section>
+<section class="wrap module-section"><h2>Movement</h2><div class="module-cards"><div class="module-card"><strong>OmniSprint</strong><p class="module-description">Allows sprinting in additional movement directions.</p></div><div class="module-card"><strong>Speed</strong><p class="module-description">Changes the player's movement speed.</p></div><div class="module-card"><strong>NoSlow</strong><p class="module-description">Reduces slowdown from certain actions or items.</p></div><div class="module-card"><strong>NoWeb</strong><p class="module-description">Prevents cobwebs from slowing movement.</p></div><div class="module-card"><strong>ElytraBoost</strong><p class="module-description">Assists movement while using an Elytra.</p></div><div class="module-card"><strong>Target Strafe</strong><p class="module-description">Moves around a selected target.</p></div><div class="module-card">AutoEly</div><div class="module-card">NoJumpDelay</div></div></section>
+<section class="wrap module-section"><h2>Client</h2><div class="module-cards"><div class="module-card">AntiPack</div><div class="module-card"><strong>ClickGUI</strong><p class="module-description">Opens the menu used to browse and configure modules.</p></div><div class="module-card"><strong>HudEditor</strong><p class="module-description">Lets you customize on-screen HUD elements.</p></div></div></section>
+<style>.price{font:700 36px 'Space Grotesk',sans-serif;margin:8px 0}.card ul{padding-left:18px;color:var(--dim)}.featured{border-color:var(--a)}.card .btn{width:100%}</style>
+<section id="pricing" class="wrap"><h2>Pricing</h2><p class="dim">Choose the free download or join our Discord for paid access.</p><div class="grid">
+<div class="card"><h3>Free</h3><div class="price">$0</div><ul><li>All modules included</li><li>No injector required</li><li>Basic click menu</li></ul><a class="btn" id="free" href="nullshard-1.2.3.jar" download>Download free version</a></div>
+<div class="card"><h3>Monthly</h3><div class="price">$5</div><ul><li>All modules included</li><li>Injector included</li><li>Updates included</li></ul><a class="btn" href="https://discord.gg/ex5zGrYUEt" target="_blank" rel="noopener noreferrer">Get monthly access</a></div>
+<div class="card featured"><h3>Lifetime</h3><div class="price">$20</div><ul><li>All modules included</li><li>Injector included</li><li>Early access to updates and features</li><li>All future updates</li><li>Config sharing</li></ul><a class="btn p" href="https://discord.gg/ex5zGrYUEt" target="_blank" rel="noopener noreferrer">Get lifetime access</a></div>
+</div><p id="msg" role="status"></p></section>
+
+<style>details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600}footer{border-top:1px solid var(--line);padding-top:28px;padding-bottom:40px;font-size:13px}</style>
+<section id="faq" class="wrap"><h2>FAQ</h2>
+<details><summary>Can I get banned?</summary><p class="dim">Yes. Cheats break the rules of most multiplayer servers, and your account can be banned. Only use them where they are allowed, such as your own server.</p></details>
+<details><summary>Which versions are supported?</summary><p class="dim"><strong>Free:</strong> Minecraft 26.3<br><strong>Paid:</strong> Minecraft 1.21 and every newer version.</p></details>
+<details><summary>How do I get support?</summary><p class="dim">Join our <a href="https://discord.gg/ex5zGrYUEt" target="_blank" rel="noopener noreferrer" style="color:var(--b);text-decoration:underline">Discord server</a> for support and paid access.</p></details>
+</section>
+<footer class="wrap dim">Nullshard is a placeholder brand. Not affiliated with or endorsed by Mojang or Microsoft.</footer>
+
+<script>
+const data={
+Combat:["AntiBot","StickyTarget","AimBot","BowBot","KillAura","Backtrack","FakeLag","KBdelay","SprintReset","Criticals","ShieldBreaker","SpearSwap","AutoMace","DiveMace","Velocity","AutoAnchor","AnchorAura","SafeAnchor"],
+Player:["AutoDrain","AutoWeb","SpinBot","Friends","AutoMLG","AutoExp","Clutch","KeyPearl","KeyWind","FastPlace","Optimizer","MultiActions","Timer"],
+Visuals:["Rotations","ESP","HandShaders","BlockHighlight","Animations","HandView","Freelook","Freecam","Smooth Camera","Nametags","Radar","FakePlayer","Aspect Ratio","Fog","Place","Time","Cape","Trajectories"],
+Movement:["OmniSprint","Speed","NoSlow","NoWeb","ElytraBoost","Target Strafe","AutoEly","NoJumpDelay"],
+Client:["AntiPack","ClickGUI","HudEditor"]
+};
+const gui=document.getElementById('gui');
+for(const [cat,mods] of Object.entries(data)){
+  const c=document.createElement('div'); c.className='col';
+  const heading=document.createElement('h3'); heading.textContent=cat;
+  const list=document.createElement('div'); list.className='module-list';
+  for(const m of mods){
+    const b=document.createElement('button'); b.className='mod'; b.type='button';
+    b.textContent=m; b.setAttribute('aria-pressed','false'); list.appendChild(b);
+  }
+  heading.addEventListener('click',()=>{c.classList.toggle('collapsed');list.hidden=c.classList.contains('collapsed')});
+  c.append(heading,list); gui.append(c);
+}
+const config=document.createElement('div'); config.className='col';
+const configHead=document.createElement('h3'); configHead.textContent='Config';
+const configTools=document.createElement('div'); configTools.className='config-tools';
+const configInput=document.createElement('input'); configInput.placeholder='New config'; configInput.maxLength=24;
+const create=document.createElement('button'); create.type='button'; create.textContent='Create';
+configTools.append(configInput,create); config.append(configHead,configTools); gui.append(config);
+configHead.addEventListener('click',()=>{config.classList.toggle('collapsed');configTools.hidden=config.classList.contains('collapsed')});
+create.addEventListener('click',()=>{if(!configInput.value.trim())return;const item=document.createElement('div');item.className='mod';item.textContent=configInput.value.trim();config.append(item);configInput.value=''});
+gui.addEventListener('click',e=>{
+  const b=e.target.closest('.mod'); if(!b || b.parentElement.classList.contains('config-tools'))return;
+  const enabled=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',String(enabled));
+  const count=gui.querySelectorAll('.mod[aria-pressed="true"]').length;
+  document.getElementById('count').textContent=count+' enabled';
+});
+</script>
+</body>
+</html>
